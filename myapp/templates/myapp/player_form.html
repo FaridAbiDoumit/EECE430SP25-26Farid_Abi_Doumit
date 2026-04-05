@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        form {
+            max-width: 500px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 14px;
+        }
+        a {
+            margin-left: 10px;
+        }
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+        .messages li {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+        .messages li.error {
+            background: #fdecea;
+            color: #b71c1c;
+        }
+        .form-errors {
+            background: #fdecea;
+            color: #b71c1c;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <div class="form-errors">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+        <a href="{% url 'player_list' %}">Cancel</a>
+    </form>
+</body>
+</html>

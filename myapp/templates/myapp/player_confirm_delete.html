@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Player</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        button {
+            padding: 10px 14px;
+        }
+        a {
+            margin-left: 10px;
+        }
+        .messages {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+        .messages li {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            background: #fdecea;
+            color: #b71c1c;
+        }
+    </style>
+</head>
+<body>
+    <h1>Delete Player</h1>
+
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <p>Are you sure you want to delete <strong>{{ player.name }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+        <a href="{% url 'player_list' %}">Cancel</a>
+    </form>
+</body>
+</html>
